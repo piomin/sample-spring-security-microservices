@@ -1,34 +1,21 @@
 package pl.piomin.services.caller.controller;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.client.RestClient;
-import org.springframework.web.client.RestTemplate;
+import pl.piomin.services.caller.client.ReloadableRestClient;
 
 @RestController
 public class SecureCallerBundleController {
 
-    RestTemplate restTemplate;
-    RestClient restClient;
+    private final ReloadableRestClient restClient;
 
-    @Value("${client.url}")
-    String clientUrl;
-
-    public SecureCallerBundleController(RestTemplate restTemplate, RestClient restClient) {
-        this.restTemplate = restTemplate;
+    public SecureCallerBundleController(ReloadableRestClient restClient) {
         this.restClient = restClient;
     }
 
-    @GetMapping("/caller")
+    @GetMapping({"/caller", "/caller/client"})
     public String call() {
         return "I'm `secure-caller`! calling... " +
-                restTemplate.getForObject(clientUrl, String.class);
-    }
-
-    @GetMapping("/caller/client")
-    public String call2() {
-        return "I'm `secure-caller`! calling... " +
-                restClient.get().retrieve().body(String.class);
+                restClient.get().get().retrieve().body(String.class);
     }
 }
