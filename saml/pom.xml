@@ -28,7 +28,7 @@
         <repository>
             <id>shibboleth-build-releases</id>
             <name>Shibboleth Build Releases Repository</name>
-            <url>https://build.shibboleth.net/nexus/content/repositories/releases/</url>
+            <url>https://build.shibboleth.net/maven/releases/</url>
         </repository>
     </repositories>
 

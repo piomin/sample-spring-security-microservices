@@ -13,9 +13,17 @@ jobs:
     executor: machine_executor_amd64
     steps:
       - checkout
+      - restore_cache:
+          keys:
+            - m2-{{ checksum "pom.xml" }}-{{ checksum "saml/pom.xml" }}
+            - m2-
       - run:
           name: Maven Tests
           command: mvn verify -Pbuild-image
+      - save_cache:
+          paths:
+            - ~/.m2/repository
+          key: m2-{{ checksum "pom.xml" }}-{{ checksum "saml/pom.xml" }}
 
 orbs:
   maven: circleci/maven@2.4.1
