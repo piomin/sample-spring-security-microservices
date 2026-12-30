@@ -32,7 +32,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
         OpenSaml5AuthenticationProvider provider = new OpenSaml5AuthenticationProvider();
-        var responseValidator = new OpenSaml5AuthenticationProvider.ResponseValidator();
+        var responseValidator = OpenSaml5AuthenticationProvider.ResponseValidator.withDefaults();
         provider.setResponseValidator((responseToken) -> {
             Saml2ResponseValidatorResult result = responseValidator.convert(responseToken);
             if (result == null || result.hasErrors()) {

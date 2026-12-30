@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" entityID="https://idp.test/realms/spring-boot-keycloak">
+    <md:IDPSSODescriptor WantAuthnRequestsSigned="true" protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol">
+        <md:KeyDescriptor use="signing">
+            <ds:KeyInfo>
+                <ds:X509Data>
+                    <ds:X509Certificate>MIIDITCCAgmgAwIBAgIUJV36A3Y4Z8IBZez//MrEBO+CEgIwDQYJKoZIhvcNAQELBQAwHzEdMBsGA1UEAwwUY2FsbG1lLXNhbWwtdGVzdC1pZHAwIBcNMjYxMjMwMDYyMDI0WhgPMjEyNjEyMDYwNjIwMjRaMB8xHTAbBgNVBAMMFGNhbGxtZS1zYW1sLXRlc3QtaWRwMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmej8mZLUjg41QjYY44hqSb8AlikUFAtqvZUMEMyUA/nvXq+WSteE9wrS5q+ONKGuXfv+5KcVCZmrOWEN7nJQ9pgBkYQ8b4R/4mKjrL2td8cVmdNsnRj/7KWoqlQA6MBbiK665lnEYsChic7kyiM2q9OrQV7D+EmN+ADE91DDP9EUXtlBWkzKXvcm+I0nGyE5oVTJsXsYSt/lLW06RPj/rJVCZ1xmxQbDI+G3Nvi3seQg/tNdiWNPNCS8JdGmTYsjHa6ZzRfP7fZzIeKFsQw1Yu2lILGQyVkxYRx622S5CdQ3B9lbLNWW61iW0r2TJYpTxthTuAyT06wVW4P0FW2+lwIDAQABo1MwUTAdBgNVHQ4EFgQU7ogVv1R4XEzkSQHSHPKQXCUIaIswHwYDVR0jBBgwFoAU7ogVv1R4XEzkSQHSHPKQXCUIaIswDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAVoLigHwTVazRnvssDb+2jpNjxrVEQdynakQacQpQpvWQ8xfkbPTUyTT7NWhA8NF0rDkNGxt4GlGowFY0FHXcyTHHcrm/CFDdtnE9MC3GEVi/OfJa21N3BZHdaMwFEIzFg0NYkfGIc1Q3OBX8vDRg4WAjOv7VLYWOnv+kxGpmYCit4MyDod4YVRHdcWDD1UTnjyb4ayp27IeDEEclofpuwrKMp1SPPQPae+XLibxdQQcEGHwgyqBAAv5PFoGbeoK6h79vnoj53jB9CwZVk/t2jnS+dzUXx9S1Vu5GpFy7iAhjJoGOOiNfb4GkpGHLU1ywkamDv4cRyDA/6ZHEjeGbiA==</ds:X509Certificate>
+                </ds:X509Data>
+            </ds:KeyInfo>
+        </md:KeyDescriptor>
+        <md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://idp.test/realms/spring-boot-keycloak/protocol/saml"/>
+    </md:IDPSSODescriptor>
+</md:EntityDescriptor>
