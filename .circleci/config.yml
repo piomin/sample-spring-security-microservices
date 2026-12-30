@@ -20,13 +20,13 @@ jobs:
       - run:
           name: Maven Tests
           command: mvn verify -Pbuild-image
+      - run:
+          name: Jib Image Build
+          command: mvn compile jib:buildTar -pl ssl/secure-caller,ssl/secure-callme,ssl/secure-callme-bundle,ssl/secure-caller-bundle
       - save_cache:
           paths:
             - ~/.m2/repository
           key: m2-{{ checksum "pom.xml" }}-{{ checksum "saml/pom.xml" }}
-
-orbs:
-  maven: circleci/maven@2.4.1
 
 executors:
   machine_executor_amd64:

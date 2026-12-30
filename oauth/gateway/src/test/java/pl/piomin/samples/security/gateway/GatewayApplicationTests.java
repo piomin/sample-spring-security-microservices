@@ -1,7 +1,6 @@
 package pl.piomin.samples.security.gateway;
 
 import dasniko.testcontainers.keycloak.KeycloakContainer;
-import org.apache.http.client.utils.URIBuilder;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
@@ -21,8 +20,6 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.net.URI;
-import java.net.URISyntaxException;
-import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -36,7 +33,7 @@ public class GatewayApplicationTests {
     static WebTestClient webTestClient;
 
     @Container
-    static KeycloakContainer keycloak = new KeycloakContainer()
+    static KeycloakContainer keycloak = new KeycloakContainer("quay.io/keycloak/keycloak:26.8")
             .withRealmImportFile("realm-export.json")
             .withExposedPorts(8080, 9000);
 
@@ -75,14 +72,14 @@ public class GatewayApplicationTests {
 
     @Test
     @Order(2)
-    void shouldObtainAccessToken() throws URISyntaxException {
-        URI authorizationURI = new URIBuilder(keycloak.getAuthServerUrl() + "/realms/demo/protocol/openid-connect/token").build();
+    void shouldObtainAccessToken() {
+        URI authorizationURI = URI.create(keycloak.getAuthServerUrl() + "/realms/demo/protocol/openid-connect/token");
         WebClient webclient = WebClient.builder().build();
         MultiValueMap<String, String> formData = new LinkedMultiValueMap<>();
-        formData.put("grant_type", Collections.singletonList("password"));
-        formData.put("client_id", Collections.singletonList("spring-with-test-scope"));
-        formData.put("username", Collections.singletonList("spring"));
-        formData.put("password", Collections.singletonList("Spring_123"));
+        formData.add("grant_type", "password");
+        formData.add("client_id", "spring-with-test-scope");
+        formData.add("username", "spring");
+        formData.add("password", "Spring_123");
 
         String result = webclient.post()
                 .uri(authorizationURI)

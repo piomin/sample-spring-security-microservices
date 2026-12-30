@@ -1,7 +1,7 @@
 package pl.piomin.samples.security.callme.saml;
 
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.saml2.provider.service.authentication.Saml2AuthenticatedPrincipal;
+import org.springframework.security.saml2.provider.service.authentication.Saml2AssertionAuthentication;
+import org.springframework.security.saml2.provider.service.authentication.Saml2ResponseAssertionAccessor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,10 +10,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class MainController {
 
     @GetMapping("/")
-    public String getPrincipal(@AuthenticationPrincipal Saml2AuthenticatedPrincipal principal, Model model) {
-        String emailAddress = principal.getFirstAttribute("email");
+    public String getPrincipal(Saml2AssertionAuthentication authentication, Model model) {
+        Saml2ResponseAssertionAccessor assertion = authentication.getCredentials();
+        String emailAddress = assertion.getFirstAttribute("email");
         model.addAttribute("emailAddress", emailAddress);
-        model.addAttribute("userAttributes", principal.getAttributes());
+        model.addAttribute("userAttributes", assertion.getAttributes());
         return "index";
     }
 

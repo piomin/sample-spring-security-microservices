@@ -10,12 +10,11 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.core.AuthenticatedPrincipal;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.saml2.core.Saml2ResponseValidatorResult;
 import org.springframework.security.saml2.provider.service.authentication.OpenSaml5AuthenticationProvider;
-import org.springframework.security.saml2.provider.service.authentication.Saml2Authentication;
+import org.springframework.security.saml2.provider.service.authentication.Saml2AssertionAuthentication;
 import org.springframework.security.web.SecurityFilterChain;
 
 import java.util.List;
@@ -33,10 +32,9 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
         OpenSaml5AuthenticationProvider provider = new OpenSaml5AuthenticationProvider();
+        var responseValidator = new OpenSaml5AuthenticationProvider.ResponseValidator();
         provider.setResponseValidator((responseToken) -> {
-            Saml2ResponseValidatorResult result = OpenSaml5AuthenticationProvider
-                    .createDefaultResponseValidator()
-                    .convert(responseToken);
+            Saml2ResponseValidatorResult result = responseValidator.convert(responseToken);
             if (result == null || result.hasErrors()) {
                 String inResponseTo = responseToken.getResponse().getInResponseTo();
                 throw new CustomSamlValidationException(inResponseTo);
@@ -45,8 +43,9 @@ public class SecurityConfig {
             return result;
         });
 
+        var authenticationConverter = new OpenSaml5AuthenticationProvider.ResponseAuthenticationConverter();
         provider.setResponseAuthenticationConverter(token -> {
-            var auth = OpenSaml5AuthenticationProvider.createDefaultResponseAuthenticationConverter().convert(token);
+            var auth = (Saml2AssertionAuthentication) authenticationConverter.convert(token);
             LOG.info("AUTHORITIES: {}", auth.getAuthorities());
 
             var attrValues = token.getResponse().getAssertions().stream()
@@ -64,7 +63,8 @@ public class SecurityConfig {
                 );
 
                 LOG.info("NEW AUTHORITIES: {}", authoritiesList);
-                return new Saml2Authentication((AuthenticatedPrincipal) auth.getPrincipal(), auth.getSaml2Response(), authoritiesList);
+                return new Saml2AssertionAuthentication(auth.getPrincipal(), auth.getCredentials(),
+                        authoritiesList, auth.getRelyingPartyRegistrationId());
             } else return auth;
         });
 
